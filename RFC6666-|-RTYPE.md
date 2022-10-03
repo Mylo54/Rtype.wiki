@@ -39,7 +39,7 @@ ACTION corresponds to an ACTION_TYPE, Which can be one of those :
 
 in order to receive a payload, you have to read the 4 first bytes (ACTION), then read the 4 following bytes (BODY_SIZE) and finally read the BODY_SIZE bytes long BODY.
 
-### UDP payload
+### R-TYPE UDP protocol
 
 After the connection between the server and the client is done, the game launches and an other protocol takes action. The UDP protocol. It permits faster transmissions which is ideal for a game like ours, but at the cost of potential lost of packets which should be resolved by interpolation.
 
@@ -47,13 +47,30 @@ After the connection between the server and the client is done, the game launche
 
 One of the main advantages that provides our architecture is the unnecessary need for sprite streaming. We don't need to send to the client the position of every part of the game at each ticks, because both the server and the client have pretty much the same engine. So, when a client performs an action, like a Key-Press, this action is sent to all of the Client so that they can run the consequences of that event through their own game logic. The server which is between all the clients, gets that event and tries to predict what the consequences of that event should be. It then sends the expected game data to all clients so that they can adjust.
 
+### UDP payload
+
+The client can send 3 types of events to the server as listed below, at every event the client has to send to the server a payload containing informations about the event. The payload begins with the EVENT type on 4 bytes (the same way as ACTION in the TCP protocol).
+
 The Client Generated Events can be :
 
          enum EVENT {
-            X-DIRECTION,
-            Y-DIRECTION,
-            SHOOT,
+            UP,
+            RIGHT,
+            DOWN,
+            LEFT,
+            SHOT,
             QUIT
          };
 
+THE UP, RIGHT, DOWN, LEFT EVENTS :
 
+         Those events are movement related, it is only 4 bytes long. 
+
+THE SHOOT EVENT :
+
+         The server is authorative, so we don't need to send the player position in order for the shooting to happen.
+         this event is only 4 bytes long.
+
+THE QUIT EVENT :
+
+         The client may choose to quit the game, this event lets the server know that this connection disruption is  definitive
