@@ -13,7 +13,7 @@ Our Network architecture is a basic client/server interaction protocol, it combi
 
 as told just before, all the communications between the server and the client before the game start are done through TCP protocol. We made that choice because we need to have a great degree of verification going when a client connects to the server (we don't want intruders to easily connect to the server).
 
-### TCP payload
+### TCP payload (general view)
 
 Every transmission done with the RFC6666 protocol will require a payload containing these 3 elements:
 
@@ -38,6 +38,10 @@ ACTION corresponds to an ACTION_TYPE, Which can be one of those :
          };
 
 in order to receive a payload, you have to read the 4 first bytes (ACTION), then read the 4 following bytes (BODY_SIZE) and finally read the BODY_SIZE bytes long BODY.
+
+### TCP payload ORDERS AND RESPONDS
+
+aaaaaa
 
 ### R-TYPE UDP protocol
 
