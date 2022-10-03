@@ -25,7 +25,7 @@ Every transmission done with the RFC6666 protocol will require a payload contain
 * BODY_SIZE is the size in bytes of BODY
 * and BODY is the data to be processed (considering ACTION_NAME corresponds to a process on the endpoint)
 
-To send a payload, each data MUST be written on the TCP socket in this order: ACTION_NAME, BODY_SIZE, BODY.
+To send a payload, each packet has to be written on the TCP socket in this order: ACTION_NAME, BODY_SIZE, BODY.
 
 ACTION corresponds to an ACTION_TYPE, Which can be one of those :
 
