@@ -32,14 +32,32 @@ ACTION corresponds to an ACTION_TYPE, Which can be one of those :
          enum ACTION_TYPE {
             OK,
             KO,
-            LIST,
             CONNECT,
-            CONNECTED
+            CREATE_LOBBY,
+            LIST_LOBBIES,
+            JOIN_LOBBY,
+            JOINED_LOBBY,
+            START_GAME
          };
 
 in order to receive a payload, you have to read the 4 first bytes (ACTION), then read the 4 following bytes (BODY_SIZE) and finally read the BODY_SIZE bytes long BODY.
 
-### TCP payload ORDERS AND RESPONDS
+### TCP payload ORDERS AND ANSWERS
+
+## Connection to the server
+
+In order to play the game on the network, you have to connect to the server that maintains the lobbies.
+
+   ACTION == CONNECT
+BODY_SIZE == PLAYER'S NAME length (in bytes)
+     BODY == PLAYER'S NAME
+
+the server responds with a 4 bytes TCP payload that resumes in :
+
+   ACTION == OK    | SUCCESS ! 
+   ACTION == KO    | FAILURE ! 
+
+
 
 aaaaaa
 
