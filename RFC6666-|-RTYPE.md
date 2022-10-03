@@ -21,7 +21,7 @@ Every transmission done with the RFC6666 protocol will require a payload contain
       int BODY_SIZE;
       void *BODY;
 
-      * Where ACTION_NAME is the action that is requested to process BODY data
+      * Where ACTION is the action that is requested to process BODY data
       * BODY_SIZE is the size in bytes of BODY
       * and BODY is the data to be processed (considering ACTION_NAME corresponds to a process on the endpoint)
 
@@ -37,9 +37,6 @@ ACTION corresponds to an ACTION_TYPE, Which can be one of those :
             CONNECTED
          };
 
-      To receive a payload, you MUST read the 4 first bytes
-      (corresponding to the ACTION_NAME data), then read the 4 following
-      bytes (corresponding to the BODY_SIZE) and then read the BODY_SIZE
-      bytes long body.
+in order to receive a payload, you have to read the 4 first bytes (ACTION), then read the 4 following bytes (BODY_SIZE) and finally read the BODY_SIZE bytes long BODY.
 
 
