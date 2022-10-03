@@ -47,7 +47,7 @@ After the connection between the server and the client is done, the game launche
 
 One of the main advantages that provides our architecture is the unnecessary need for sprite streaming. We don't need to send to the client the position of every part of the game at each ticks, because both the server and the client have pretty much the same engine. So, when a client performs an action, like a Key-Press, this action is sent to all of the Client so that they can run the consequences of that event through their own game logic. The server which is between all the clients, gets that event and tries to predict what the consequences of that event should be. It then sends the expected game data to all clients so that they can adjust.
 
-### UDP payload
+### UDP payload (player events)
 
 The client can send 3 types of events to the server as listed below, at every event the client has to send to the server a payload containing informations about the event. The payload begins with the EVENT type on 4 bytes (the same way as ACTION in the TCP protocol).
 
@@ -68,9 +68,19 @@ THE UP, RIGHT, DOWN, LEFT EVENTS :
 
 THE SHOOT EVENT :
 
-         The server is authorative, so we don't need to send the player position in order for the shooting to happen.
+         The server is authoritative, so we don't need to send the player position in order for the shooting to happen.
          this event is only 4 bytes long.
 
 THE QUIT EVENT :
 
-         The client may choose to quit the game, this event lets the server know that this connection disruption is  definitive
+         The client may choose to quit the game, this event lets the server know that this connection disruption is
+         definitive
+
+## UDP Server Instructions
+
+In our game network architecture, the server is authoritative, meaning he always has the last word to what is happening in the game. When he receives the Player EVENTS (as listed before) he transmits the event to the other clients, and also sends some payload to make sure every client connected to the game on the same server has the same version of the game (sprites positions, velocity, health...).
+
+### UDP payload (player events)
+
+?????????????
+
