@@ -68,13 +68,14 @@ THE UP, RIGHT, DOWN, LEFT EVENTS :
 
 THE SHOOT EVENT :
 
-         The server is authoritative, so we don't need to send the player position in order for the shooting to happen.
+         The server is authoritative, so we don't need to send the player
+         position in order for the shooting to happen.
          this event is only 4 bytes long.
 
 THE QUIT EVENT :
 
-         The client may choose to quit the game, this event lets the server know that this connection disruption is
-         definitive
+         The client may choose to quit the game, this event lets the server
+         know that this connection disruption is definitive
 
 ## UDP Server Instructions
 
