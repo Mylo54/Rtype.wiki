@@ -48,18 +48,16 @@ in order to receive a payload, you have to read the 4 first bytes (ACTION), then
 
 In order to play the game on the network, you have to connect to the server that maintains the lobbies.
 
-   ACTION == CONNECT
-BODY_SIZE == PLAYER'S NAME length (in bytes)
-     BODY == PLAYER'S NAME
+         ACTION == CONNECT
+      BODY_SIZE == PLAYER'S NAME length (in bytes)
+           BODY == PLAYER'S NAME
 
 the server responds with a 4 bytes TCP payload that resumes in :
 
-   ACTION == OK    | SUCCESS ! 
-   ACTION == KO    | FAILURE ! 
+            SUCCESS -------->  ACTION == OK 
+            FAILURE -------->  ACTION == KO
 
-
-
-aaaaaa
+[.....]
 
 ### R-TYPE UDP protocol
 
