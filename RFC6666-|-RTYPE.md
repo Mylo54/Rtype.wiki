@@ -39,4 +39,8 @@ ACTION corresponds to an ACTION_TYPE, Which can be one of those :
 
 in order to receive a payload, you have to read the 4 first bytes (ACTION), then read the 4 following bytes (BODY_SIZE) and finally read the BODY_SIZE bytes long BODY.
 
+### UDP payload
+
+After the connection between the server and the client is done, the game launches and an other protocol takes action. The UDP protocol. It permits faster transmissions which is ideal for a game like ours, and 
+
 
