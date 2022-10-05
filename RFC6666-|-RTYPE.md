@@ -57,6 +57,27 @@ the server responds with a 4 bytes TCP payload that resumes in :
             SUCCESS -------->  ACTION == OK 
             FAILURE -------->  ACTION == KO
 
+## Connection to the lobby
+
+When you are connected to the server, you are now able to create, join or list a lobby :
+
+### create lobby
+
+The Client chooses the lobby's name, by default it is "R-TYPE SERVER"
+
+         ACTION == CREATE_LOBBY
+      BODY_SIZE == LOBBY'S NAME length (in bytes)
+           BODY == LOBBY'S NAME ("R-TYPE SERVER" by default)
+
+the server responds with a 4 bytes TCP payload that resumes in :
+
+            SUCCESS -------->  ACTION == OK 
+            FAILURE -------->  ACTION == KO
+
+### join lobby
+
+
+
 [.....]
 
 ### R-TYPE UDP protocol
